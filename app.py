@@ -332,7 +332,7 @@ def reset():
         c.execute("DELETE FROM tokens")
         c.commit()
     return jsonify(ok=True)
-
+init_db()
 if __name__ == "__main__":
     init_db()
     app.run(host="127.0.0.1", port=5001, debug=False)
