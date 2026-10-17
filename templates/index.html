@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QueueWise — Nellore Service Directory</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand">Q <span>QueueWise</span></div><span>Nellore Service Directory & Smart Queues</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">NELLORE • FIND A SERVICE • JOIN A QUEUE</p><h1>Your time matters.<br><em>Find the right place.</em></h1><p>Search local service locations, open directions, and generate a token for a selected location. Each location has its own queue.</p></div><div class="hero-token"><small>EXAMPLE TOKEN</small><strong>H01-001</strong><span>LOCATION-SPECIFIC</span></div></section>
+<div class="tabs"><button class="tab active" data-tab="customer">Find a service</button><button class="tab" data-tab="admin">Queue dashboard</button></div>
+<section id="customer" class="view">
+<article class="panel">
+<div class="section-heading"><div><p class="eyebrow">SERVICE DIRECTORY</p><h2>Find a place in Nellore</h2></div><span class="directory-count" id="directoryCount">Loading locations…</span></div>
+<div class="filters">
+<div><label for="search">Search name or area</label><input id="search" placeholder="e.g. Pogathota, hospital, bank"></div>
+<div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option>{% for s in services %}<option>{{s}}</option>{% endfor %}</select></div>
+</div>
+<p class="hint">Choose a listing to select it. Use “Directions” to open a map. Please confirm addresses, hours, and services before travelling.</p>
+<div id="locations" class="location-grid"><p class="muted">Loading directory…</p></div>
+</article>
+<div class="grid">
+<article class="panel"><h2>Get a location token</h2><p class="muted">First select a location from the directory above.</p>
+<div id="selectedLocation" class="selected-location">No location selected yet.</div>
+<form id="tokenForm"><label for="name">Your name</label><input id="name" maxlength="60" required placeholder="Enter your name">
+<label for="service">Service category</label><select id="service" required>{% for s in services %}<option>{{s}}</option>{% endfor %}</select>
+<button id="getToken" class="primary" disabled>GET TOKEN →</button><p id="msg" class="message" role="status"></p></form></article>
+<article class="panel"><h2>Your token status</h2><div id="latest" class="latest"><span class="muted">Your new token details will appear here.</span></div></article>
+</div>
+<div class="stats"><article><span>Waiting tokens</span><strong id="waiting">0</strong></article><article><span>Now serving</span><strong id="serving">—</strong></article><article><span>Completed tokens</span><strong id="completed">0</strong></article></div>
+<article class="panel"><h2>Recent queue tokens</h2><div class="tablewrap"><table><thead><tr><th>Token</th><th>Customer</th><th>Location</th><th>Category</th><th>Status</th></tr></thead><tbody id="publicRows"></tbody></table></div></article>
+</section>
+<section id="admin" class="view hidden">
+<article class="panel"><p class="eyebrow">QUEUE OPERATIONS</p><h2>Call the next token</h2><p class="muted">Choose a location and category. This dashboard is a local demo and does not send updates to real institutions.</p>
+<div class="filters"><div><label for="adminLocation">Location</label><select id="adminLocation"></select></div><div><label for="adminService">Category</label><select id="adminService">{% for s in services %}<option>{{s}}</option>{% endfor %}</select></div></div>
+<button id="callNext" class="primary">CALL NEXT →</button><p id="adminMsg" class="message" role="status"></p></article>
+<article class="panel"><h2>Manage tokens</h2><div class="tablewrap"><table><thead><tr><th>Token</th><th>Customer</th><th>Location</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminRows"></tbody></table></div><button id="refresh" class="secondary">Refresh queue</button><button id="export" class="secondary">Export CSV</button></article>
+</section>
+<footer>QueueWise • Student mini-project • Directory details should be confirmed before visiting.</footer>
+</main><script src="/static/app.js"></script>
+</body></html>
